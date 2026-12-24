@@ -5,6 +5,7 @@ import { AboutPage } from "./pages/AboutPage";
 import { ArticleDetailPage } from "./pages/ArticleDetailPage";
 import { ArticlesPage } from "./pages/ArticlesPage";
 import { ContactPage } from "./pages/ContactPage";
+import { findPlaygroundEntry } from "./data/playground";
 import { HomePage } from "./pages/HomePage";
 import { PlaygroundDetailPage } from "./pages/PlaygroundDetailPage";
 import { PlaygroundPage } from "./pages/PlaygroundPage";
@@ -33,7 +34,7 @@ function titleForRoute(route: Route): string {
     case "playground":
       return "Playground — Carl Widdowson";
     case "experiment":
-      return "Hydrogen Atom — Playground — Carl Widdowson";
+      return (findPlaygroundEntry(route.slug)?.title ?? "Experiment") + " — Playground — Carl Widdowson";
     case "contact":
       return "Contact — Carl Widdowson";
     default: {

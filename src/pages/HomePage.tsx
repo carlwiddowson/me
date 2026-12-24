@@ -1,5 +1,5 @@
 import { AbstractBand } from "../components/AbstractBand";
-import { HydrogenAtomCanvas } from "../components/HydrogenAtomCanvas";
+import { PlaygroundCanvas } from "../components/PlaygroundCanvas";
 import { TopographicField } from "../components/TopographicField";
 import { ARTICLES } from "../data/articles";
 import { latestPlaygroundEntry } from "../data/playground";
@@ -169,7 +169,7 @@ export function HomePage({ theme, onNavigate }: HomePageProps) {
               aria-label={`Open ${latest.title}`}
               tabIndex={-1}
             >
-              {latest.slug === "hydrogen-atom" ? <HydrogenAtomCanvas preview /> : null}
+              <PlaygroundCanvas slug={latest.slug} preview />
             </a>
             <div className="home-playground-body">
               <div className="playground-card-meta font-mono">

@@ -1688,3 +1688,46 @@ article.article-reader + .abstract-band {
 .playground-writeup {
   margin-top: clamp(2.5rem, 6vw, 4rem);
 }
+
+/* ---------- Beta Decay experiment ---------- */
+.beta-readout {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.45rem 1.4rem;
+  padding: 0.65rem 0.9rem;
+  border-top: 1px solid var(--border);
+  background-color: var(--bg);
+  font-size: 0.68rem;
+  letter-spacing: 0.06em;
+  color: var(--ink-muted);
+}
+
+.beta-readout-eq {
+  color: var(--ink);
+  letter-spacing: 0.08em;
+}
+
+.beta-readout-key {
+  text-transform: uppercase;
+  color: var(--ink-faint);
+}
+
+.beta-readout-ok {
+  color: var(--accent);
+}
+
+.beta-readout-q {
+  margin-left: auto;
+  color: var(--ink-faint);
+}
+
+@media (max-width: 768px) {
+  .beta-readout-q {
+    margin-left: 0;
+  }
+}
+
+.atom-hud.beta-hud {
+  text-transform: none;
+}

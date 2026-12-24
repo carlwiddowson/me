@@ -1,4 +1,4 @@
-import { HydrogenAtomCanvas } from "../components/HydrogenAtomCanvas";
+import { PlaygroundCanvas } from "../components/PlaygroundCanvas";
 import { findPlaygroundEntry } from "../data/playground";
 import { Route, routeToHref } from "../router";
 
@@ -43,14 +43,37 @@ export function PlaygroundDetailPage({ slug, onNavigate }: PlaygroundDetailPageP
       </div>
 
       <div className="container">
-        {entry.slug === "hydrogen-atom" ? <HydrogenAtomCanvas /> : null}
+        <PlaygroundCanvas slug={entry.slug} />
       </div>
 
       <div className="container">
         <hr className="playground-detail-divider" />
       </div>
 
-      {entry.slug === "hydrogen-atom" ? (
+      {entry.writeup ? (
+        <article className="container article-reader playground-writeup">
+          <div className="prose">
+            {entry.writeup.map((section) => (
+              <section key={section.kicker}>
+                <p className="eyebrow">{section.kicker}</p>
+                <h2>{section.heading}</h2>
+                {section.paragraphs.map((para) => (
+                  <p key={para}>{para}</p>
+                ))}
+                {section.quote ? (
+                  <blockquote className="pull-quote">{section.quote}</blockquote>
+                ) : null}
+              </section>
+            ))}
+          </div>
+
+          <div className="playground-writeup-footer">
+            <a href={routeToHref({ kind: "playground" })} className="back-link" onClick={back}>
+              ← All Playground
+            </a>
+          </div>
+        </article>
+      ) : entry.slug === "hydrogen-atom" ? (
         <article className="container article-reader playground-writeup">
           <div className="prose">
             <section>

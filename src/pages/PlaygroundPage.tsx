@@ -1,5 +1,5 @@
 import { AbstractBand } from "../components/AbstractBand";
-import { HydrogenAtomCanvas } from "../components/HydrogenAtomCanvas";
+import { PlaygroundCanvas } from "../components/PlaygroundCanvas";
 import { PLAYGROUND } from "../data/playground";
 import { Route, routeToHref } from "../router";
 
@@ -47,7 +47,7 @@ export function PlaygroundPage({ onNavigate }: PlaygroundPageProps) {
                   aria-label={`Open ${entry.title}`}
                   tabIndex={-1}
                 >
-                  {entry.slug === "hydrogen-atom" ? <HydrogenAtomCanvas preview /> : null}
+                  <PlaygroundCanvas slug={entry.slug} preview />
                 </a>
                 <div className="playground-card-body">
                   <div className="playground-card-meta font-mono">
