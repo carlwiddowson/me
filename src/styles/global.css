@@ -603,3 +603,127 @@ button {
   align-items: baseline;
   padding: 1.45rem 0;
   border-bottom: 1px solid var(--border);
+  transition: border-color 180ms ease;
+}
+
+.contact-row:hover {
+  border-bottom-color: var(--ink);
+}
+
+.contact-label {
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-size: 0.76rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+}
+
+.contact-handle {
+  font-family: "Instrument Serif", Georgia, serif;
+  font-size: clamp(1.35rem, 2.2vw, 1.75rem);
+  line-height: 1.15;
+  color: var(--ink);
+}
+
+.contact-note {
+  margin: 0.3rem 0 0;
+  font-size: 0.86rem;
+  color: var(--ink-muted);
+}
+
+.contact-arrow {
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-size: 0.8rem;
+  color: var(--ink-muted);
+}
+
+/* Footer */
+.site-footer {
+  border-top: 1px solid var(--border);
+  padding: 1.75rem 0 2.25rem;
+}
+
+.footer-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem 2rem;
+  font-size: 0.82rem;
+  color: var(--ink-muted);
+}
+
+.footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.25rem;
+}
+
+.footer-links a:hover {
+  color: var(--ink);
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+  .hero-grid {
+    grid-template-columns: 1fr;
+    align-items: start;
+  }
+
+  .work-row {
+    grid-template-columns: 2.4rem minmax(0, 1fr);
+    gap: 0.75rem 1.25rem;
+  }
+
+  .work-row > :nth-child(3),
+  .work-row > :nth-child(4) {
+    grid-column: 2;
+  }
+
+  .work-actions {
+    flex-direction: row;
+    align-items: center;
+    gap: 1.25rem;
+    margin-top: 0.4rem;
+  }
+
+  .two-col {
+    grid-template-columns: 1fr;
+  }
+
+  .principles-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .header-inner {
+    height: auto;
+    padding: 0.9rem 0;
+    flex-wrap: wrap;
+    row-gap: 0.65rem;
+  }
+
+  .nav-group {
+    width: 100%;
+    justify-content: space-between;
+    gap: 0.75rem;
+  }
+
+  .article-row-btn {
+    grid-template-columns: 2.2rem minmax(0, 1fr);
+  }
+
+  .article-row-meta {
+    grid-column: 2;
+    text-align: left;
+  }
+
+  .contact-row {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+
+  .contact-label {
+    grid-column: 1 / -1;
+  }
+}
