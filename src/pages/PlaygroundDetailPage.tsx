@@ -1,4 +1,3 @@
-import { AbstractBand } from "../components/AbstractBand";
 import { HydrogenAtomCanvas } from "../components/HydrogenAtomCanvas";
 import { findPlaygroundEntry } from "../data/playground";
 import { Route, routeToHref } from "../router";
@@ -47,7 +46,9 @@ export function PlaygroundDetailPage({ slug, onNavigate }: PlaygroundDetailPageP
         {entry.slug === "hydrogen-atom" ? <HydrogenAtomCanvas /> : null}
       </div>
 
-      <AbstractBand />
+      <div className="container">
+        <hr className="playground-detail-divider" />
+      </div>
 
       {entry.slug === "hydrogen-atom" ? (
         <article className="container article-reader playground-writeup">

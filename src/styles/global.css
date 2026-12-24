@@ -1676,3 +1676,15 @@ article.article-reader + .abstract-band {
     grid-row: 1;
   }
 }
+
+/* Hairline divider between the experiment stage and its write-up */
+.playground-detail-divider {
+  border: 0;
+  border-top: 1px solid var(--border);
+  margin: clamp(2.5rem, 6vw, 4.5rem) 0 0;
+}
+
+.playground-detail-divider + .playground-writeup,
+.playground-writeup {
+  margin-top: clamp(2.5rem, 6vw, 4rem);
+}
