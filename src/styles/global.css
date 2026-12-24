@@ -1524,3 +1524,155 @@ article.article-reader + .abstract-band {
     gap: 0.2rem;
   }
 }
+
+/* ---------- Home: Latest from Playground ---------- */
+.home-playground {
+  margin-top: clamp(1.75rem, 4vw, 2.75rem);
+  border: 1px solid var(--border);
+  background-color: var(--bg);
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  transition: border-color 200ms ease;
+}
+
+.home-playground:hover {
+  border-color: var(--border-strong);
+}
+
+.home-playground-preview {
+  border-bottom: 0;
+  border-right: 1px solid var(--border);
+  aspect-ratio: 16 / 10;
+  min-height: 320px;
+}
+
+.home-playground-body {
+  padding: clamp(1.4rem, 3vw, 2.5rem);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.9rem;
+}
+
+/* ---------- About: Daily Feynman quote ---------- */
+.daily-quote {
+  margin: 0 0 clamp(2.5rem, 6vw, 4.5rem);
+  padding: 0.25rem 0 0.25rem clamp(1.1rem, 2.5vw, 1.75rem);
+  border-left: 1px solid var(--accent);
+}
+
+.daily-quote-kicker {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  margin: 0 0 1rem;
+}
+
+.daily-quote-text {
+  margin: 0;
+  max-width: 44rem;
+}
+
+.daily-quote-text p {
+  margin: 0;
+  font-family: "Space Grotesk", "Inter", sans-serif;
+  font-weight: 400;
+  font-size: clamp(1.35rem, 2.6vw, 2rem);
+  line-height: 1.3;
+  letter-spacing: -0.015em;
+  color: var(--ink);
+  text-wrap: pretty;
+}
+
+.daily-quote-source {
+  margin: 1.1rem 0 0;
+  font-size: 0.72rem;
+  letter-spacing: 0.06em;
+  color: var(--ink-faint);
+}
+
+.daily-quote-source cite {
+  font-style: normal;
+}
+
+.daily-quote-author {
+  color: var(--accent);
+}
+
+/* ---------- About: Books I Like ---------- */
+.book-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.book-row {
+  display: grid;
+  grid-template-columns: 3rem minmax(0, 5fr) minmax(0, 6fr) auto;
+  gap: 1.25rem;
+  align-items: baseline;
+  padding: clamp(1.1rem, 2.2vw, 1.6rem) 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.book-title {
+  margin: 0;
+  font-family: "Space Grotesk", "Inter", sans-serif;
+  font-weight: 500;
+  font-size: clamp(1.15rem, 1.8vw, 1.4rem);
+  letter-spacing: -0.01em;
+  line-height: 1.25;
+}
+
+.book-author {
+  margin: 0.3rem 0 0;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.72rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+}
+
+.book-note {
+  margin: 0;
+  color: var(--ink-muted);
+  font-size: 0.93rem;
+  line-height: 1.6;
+}
+
+.book-link {
+  white-space: nowrap;
+  justify-self: end;
+}
+
+@media (max-width: 1024px) and (min-width: 769px) {
+  .home-playground-preview {
+    min-height: 280px;
+  }
+}
+
+@media (max-width: 768px) {
+  .home-playground {
+    grid-template-columns: 1fr;
+  }
+
+  .home-playground-preview {
+    border-right: 0;
+    border-bottom: 1px solid var(--border);
+    min-height: 0;
+  }
+
+  .book-row {
+    grid-template-columns: 2.25rem minmax(0, 1fr) auto;
+    row-gap: 0.6rem;
+  }
+
+  .book-note {
+    grid-column: 2 / -1;
+  }
+
+  .book-link {
+    grid-column: 3;
+    grid-row: 1;
+  }
+}

@@ -1,6 +1,8 @@
 import { AbstractBand } from "../components/AbstractBand";
+import { HydrogenAtomCanvas } from "../components/HydrogenAtomCanvas";
 import { TopographicField } from "../components/TopographicField";
 import { ARTICLES } from "../data/articles";
+import { latestPlaygroundEntry } from "../data/playground";
 import { PROFILE } from "../data/profile";
 import { PROJECTS } from "../data/projects";
 import { Route, routeToHref } from "../router";
@@ -19,6 +21,11 @@ export function HomePage({ theme, onNavigate }: HomePageProps) {
     e.preventDefault();
     onNavigate(target);
   };
+
+  const latest = latestPlaygroundEntry();
+  const latestHref = latest
+    ? routeToHref({ kind: "experiment", slug: latest.slug })
+    : routeToHref({ kind: "playground" });
 
   return (
     <>
@@ -133,6 +140,74 @@ export function HomePage({ theme, onNavigate }: HomePageProps) {
       </section>
 
     </div>
+
+    <AbstractBand />
+
+    {latest ? (
+      <div className="container">
+        <section className="home-section" aria-labelledby="latest-playground-heading">
+          <div className="section-header">
+            <h2 id="latest-playground-heading" className="eyebrow">
+              Latest from Playground
+            </h2>
+            <a
+              href={routeToHref({ kind: "playground" })}
+              onClick={(e) => handleInternalLink(e, { kind: "playground" })}
+              className="eyebrow"
+            >
+              All Playground →
+            </a>
+          </div>
+
+          <article className="home-playground">
+            <a
+              href={latestHref}
+              className="home-playground-preview playground-preview"
+              onClick={(e) =>
+                handleInternalLink(e, { kind: "experiment", slug: latest.slug })
+              }
+              aria-label={`Open ${latest.title}`}
+              tabIndex={-1}
+            >
+              {latest.slug === "hydrogen-atom" ? <HydrogenAtomCanvas preview /> : null}
+            </a>
+            <div className="home-playground-body">
+              <div className="playground-card-meta font-mono">
+                <span>{latest.index}</span>
+                <span>{latest.year}</span>
+              </div>
+              <h3 className="playground-card-title">
+                <a
+                  href={latestHref}
+                  onClick={(e) =>
+                    handleInternalLink(e, { kind: "experiment", slug: latest.slug })
+                  }
+                >
+                  {latest.title}
+                </a>
+              </h3>
+              <p className="playground-card-summary">{latest.summary}</p>
+              <div className="tag-row">
+                {latest.tags.map((tag) => (
+                  <span key={tag} className="tag">
+                    {tag}
+                  </span>
+                ))}
+              </div>
+              <a
+                href={latestHref}
+                className="inline-link playground-open"
+                onClick={(e) =>
+                  handleInternalLink(e, { kind: "experiment", slug: latest.slug })
+                }
+              >
+                Open experiment →
+              </a>
+            </div>
+          </article>
+        </section>
+      </div>
+    ) : null}
 
     <AbstractBand />
 

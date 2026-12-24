@@ -1,4 +1,6 @@
 import { AbstractBand } from "../components/AbstractBand";
+import { DailyFeynmanQuote } from "../components/DailyFeynmanQuote";
+import { BOOKS } from "../data/books";
 import { PROFILE } from "../data/profile";
 
 const PRINCIPLES = [
@@ -33,6 +35,8 @@ export function AboutPage() {
           minimalist design.
         </p>
       </header>
+
+      <DailyFeynmanQuote />
 
       <div className="two-col">
         <aside className="meta-stack" aria-label="Profile details">
@@ -159,6 +163,36 @@ export function AboutPage() {
             </div>
           ))}
         </div>
+      </section>
+
+      <section className="home-section" aria-labelledby="books-heading">
+        <div className="section-header">
+          <h2 id="books-heading" className="eyebrow">
+            Books I Like
+          </h2>
+          <span className="eyebrow">{String(BOOKS.length).padStart(2, "0")} Titles</span>
+        </div>
+        <ol className="book-list">
+          {BOOKS.map((book) => (
+            <li key={book.index} className="book-row">
+              <span className="work-index">{book.index}</span>
+              <div>
+                <h3 className="book-title">{book.title}</h3>
+                <p className="book-author">{book.author}</p>
+              </div>
+              <p className="book-note">{book.note}</p>
+              <a
+                href={book.amazonUrl}
+                target="_blank"
+                rel="noreferrer"
+                className="inline-link book-link"
+                aria-label={`${book.title} on Amazon`}
+              >
+                Amazon ↗
+              </a>
+            </li>
+          ))}
+        </ol>
       </section>
     </div>
     </>

@@ -22,3 +22,8 @@ export const PLAYGROUND: readonly PlaygroundEntry[] = [
 export function findPlaygroundEntry(slug: string): PlaygroundEntry | undefined {
   return PLAYGROUND.find((entry) => entry.slug === slug);
 }
+
+/** Entries are listed oldest first, so the most recent experiment is the last one. */
+export function latestPlaygroundEntry(): PlaygroundEntry | undefined {
+  return PLAYGROUND[PLAYGROUND.length - 1];
+}
