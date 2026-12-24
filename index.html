@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Carl Widdowson</title>
+    <meta
+      name="description"
+      content="Carl Widdowson — Engineer and builder working at the intersection of programmable settlement systems and minimalist software craft."
+    />
+    <meta property="og:title" content="Carl Widdowson" />
+    <meta
+      property="og:description"
+      content="Engineer and builder. Wayspan, Receive Clear, XRPL Globe, and open-source financial infrastructure."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://carlwiddowson.github.io/me/" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@300;400;500&family=JetBrains+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <script>
+      // Restore SPA route redirected from 404.html on GitHub Pages
+      (function () {
+        var params = new URLSearchParams(window.location.search);
+        var redirect = params.get("p");
+        if (redirect) {
+          var decoded = decodeURIComponent(redirect);
+          window.history.replaceState(null, "", "/me" + (decoded.startsWith("/") ? decoded : "/" + decoded));
+        }
+        // Apply stored theme before paint to avoid flash
+        try {
+          var stored = localStorage.getItem("cw-theme");
+          var prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+          var theme = stored === "dark" || stored === "light" ? stored : (prefersDark ? "dark" : "light");
+          document.documentElement.dataset.theme = theme;
+        } catch (_) {}
+      })();
+    </script>
+    <script type="module" crossorigin src="/me/assets/index-DBU0_GMT.js"></script>
+    <link rel="stylesheet" crossorigin href="/me/assets/index-FafIChRT.css">
+  </head>
+  <body>
+    <div id="root"></div>
+  </body>
+</html>
