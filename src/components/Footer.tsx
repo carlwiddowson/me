@@ -1,4 +1,5 @@
 import { PROFILE } from "../data/profile";
+import { routeToHref } from "../router";
 
 export function Footer() {
   return (
@@ -6,6 +7,7 @@ export function Footer() {
       <div className="container footer-inner">
         <span>{PROFILE.name} — {PROFILE.location}</span>
         <div className="footer-links">
+          <a href={routeToHref({ kind: "playground" })}>Playground</a>
           <a href="https://github.com/carlwiddowson" target="_blank" rel="noreferrer">
             GitHub
           </a>

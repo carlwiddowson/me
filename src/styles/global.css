@@ -1228,3 +1228,299 @@ article.article-reader + .abstract-band {
     padding-right: clamp(1.25rem, 5vw, 2rem);
   }
 }
+
+/* ---------- Playground ---------- */
+.playground-grid {
+  list-style: none;
+  margin: 0;
+  padding: clamp(1.75rem, 4vw, 2.75rem) 0 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(1.5rem, 3vw, 2.5rem);
+}
+
+.playground-card {
+  border: 1px solid var(--border);
+  background-color: var(--bg);
+  display: flex;
+  flex-direction: column;
+  transition: border-color 200ms ease;
+}
+
+.playground-card:hover {
+  border-color: var(--border-strong);
+}
+
+.playground-preview {
+  display: block;
+  position: relative;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  border-bottom: 1px solid var(--border);
+  background-color: var(--canvas-bg);
+}
+
+.playground-card-body {
+  padding: clamp(1.1rem, 2.4vw, 1.6rem);
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+}
+
+.playground-card-meta {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.7rem;
+  letter-spacing: 0.08em;
+  color: var(--ink-faint);
+}
+
+.playground-card-title {
+  font-family: "Space Grotesk", "Inter", sans-serif;
+  font-weight: 500;
+  font-size: clamp(1.6rem, 2.6vw, 2.1rem);
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+  margin: 0;
+}
+
+.playground-card-title a:hover {
+  color: var(--accent);
+}
+
+.playground-card-summary {
+  margin: 0;
+  color: var(--ink-muted);
+  font-size: 0.93rem;
+  line-height: 1.6;
+}
+
+.playground-open {
+  align-self: flex-start;
+  margin-top: 0.3rem;
+}
+
+.playground-detail-header {
+  margin-bottom: clamp(1.75rem, 4vw, 2.75rem);
+}
+
+/* Atom stage */
+.atom-stage {
+  border: 1px solid var(--border);
+  background-color: var(--canvas-bg);
+}
+
+.atom-viewport {
+  position: relative;
+  width: 100%;
+  height: clamp(540px, 62vh, 620px);
+  overflow: hidden;
+  touch-action: none;
+  cursor: grab;
+}
+
+.atom-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.atom-overlay {
+  pointer-events: none;
+}
+
+.playground-preview .atom-stage-preview {
+  position: absolute;
+  inset: 0;
+}
+
+.atom-stage-preview .atom-viewport {
+  height: 100%;
+  cursor: pointer;
+  pointer-events: none;
+}
+
+.atom-hud {
+  position: absolute;
+  top: 0.9rem;
+  left: 1rem;
+  right: 1rem;
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  font-size: 0.68rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+  pointer-events: none;
+}
+
+.atom-popup {
+  position: absolute;
+  width: 280px;
+  max-width: calc(100% - 16px);
+  padding: 0.85rem 0.95rem 0.9rem;
+  background-color: color-mix(in srgb, var(--bg) 92%, transparent);
+  border: 1px solid var(--border-strong);
+  box-shadow: 0 12px 32px -18px color-mix(in srgb, var(--ink) 45%, transparent);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  pointer-events: none;
+  animation: atom-pop 180ms ease;
+  z-index: 3;
+}
+
+@keyframes atom-pop {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.atom-popup-kicker {
+  font-size: 0.68rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--accent);
+  padding-bottom: 0.5rem;
+  margin-bottom: 0.5rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.atom-popup dl {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.atom-popup-row {
+  display: grid;
+  grid-template-columns: 6.6rem minmax(0, 1fr);
+  gap: 0.6rem;
+  align-items: baseline;
+}
+
+.atom-popup dt {
+  font-size: 0.64rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+}
+
+.atom-popup dd {
+  margin: 0;
+  font-size: 0.8rem;
+  line-height: 1.4;
+  color: var(--ink);
+}
+
+.atom-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem 0.75rem;
+  padding: 0.7rem 0.9rem;
+  border-top: 1px solid var(--border);
+  background-color: var(--bg);
+}
+
+.atom-states {
+  display: inline-flex;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.atom-chip {
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-size: 0.7rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+  padding: 0.42rem 0.8rem;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  min-height: 34px;
+  transition: color 160ms ease, border-color 160ms ease, background-color 160ms ease;
+}
+
+.atom-states .atom-chip {
+  border: none;
+  border-radius: 0;
+  min-width: 46px;
+}
+
+.atom-chip:hover {
+  color: var(--ink);
+  border-color: var(--border-strong);
+}
+
+.atom-chip.is-active {
+  background-color: var(--accent);
+  color: var(--bg);
+}
+
+[data-theme="dark"] .atom-chip.is-active {
+  color: #1c1d24;
+}
+
+.atom-excite {
+  color: var(--accent);
+  border-color: var(--accent);
+}
+
+.atom-hint {
+  margin-left: auto;
+  font-size: 0.66rem;
+  letter-spacing: 0.06em;
+  color: var(--ink-faint);
+}
+
+.playground-writeup .eyebrow {
+  margin: 0;
+}
+
+.playground-writeup section + section {
+  margin-top: 1rem;
+}
+
+.playground-writeup-footer {
+  margin-top: 3rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--border);
+}
+
+.playground-writeup-footer .back-link {
+  margin-bottom: 0;
+}
+
+@media (max-width: 768px) {
+  .playground-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .atom-viewport {
+    height: 440px;
+  }
+
+  .atom-hint {
+    margin-left: 0;
+    width: 100%;
+  }
+
+  .atom-popup {
+    width: 250px;
+  }
+}
+
+@media (max-width: 420px) {
+  .atom-viewport {
+    height: 420px;
+  }
+
+  .atom-hud {
+    flex-direction: column;
+    gap: 0.2rem;
+  }
+}

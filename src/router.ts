@@ -3,6 +3,8 @@ export type Route =
   | { readonly kind: "about" }
   | { readonly kind: "articles" }
   | { readonly kind: "article"; readonly slug: string }
+  | { readonly kind: "playground" }
+  | { readonly kind: "experiment"; readonly slug: string }
   | { readonly kind: "contact" };
 
 export const BASE_PATH = "/me";
@@ -28,6 +30,15 @@ export function parseRoute(pathname: string): Route {
       return { kind: "article", slug };
     }
   }
+  if (normalized === "/playground") {
+    return { kind: "playground" };
+  }
+  if (normalized.startsWith("/playground/")) {
+    const slug = normalized.slice("/playground/".length);
+    if (slug.length > 0 && !slug.includes("/")) {
+      return { kind: "experiment", slug };
+    }
+  }
   if (normalized === "/contact") {
     return { kind: "contact" };
   }
@@ -44,6 +55,10 @@ export function routeToHref(route: Route): string {
       return `${BASE_PATH}/articles`;
     case "article":
       return `${BASE_PATH}/articles/${route.slug}`;
+    case "playground":
+      return `${BASE_PATH}/playground`;
+    case "experiment":
+      return `${BASE_PATH}/playground/${route.slug}`;
     case "contact":
       return `${BASE_PATH}/contact`;
     default: {

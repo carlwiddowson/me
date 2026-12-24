@@ -11,6 +11,7 @@ interface HeaderProps {
 const NAV_ITEMS: readonly { readonly label: string; readonly route: Route }[] = [
   { label: "Home", route: { kind: "home" } },
   { label: "About", route: { kind: "about" } },
+  { label: "Playground", route: { kind: "playground" } },
   { label: "Articles", route: { kind: "articles" } },
   { label: "Contact", route: { kind: "contact" } },
 ];
@@ -25,6 +26,7 @@ const MOBILE_QUERY = "(max-width: 768px)";
 
 function isCurrent(current: Route, item: Route): boolean {
   if (current.kind === "article" && item.kind === "articles") return true;
+  if (current.kind === "experiment" && item.kind === "playground") return true;
   return current.kind === item.kind;
 }
 
@@ -143,7 +145,7 @@ export function Header({ route, theme, onNavigate, onToggleTheme }: HeaderProps)
                   aria-current={isCurrent(route, item.route) ? "page" : undefined}
                   onClick={(e) => handleLinkClick(e, item.route)}
                 >
-                  <span className="mobile-menu-index font-mono">0{i + 1}</span>
+                  <span className="mobile-menu-index font-mono">{String(i + 1).padStart(2, "0")}</span>
                   <span className="mobile-menu-label">{item.label}</span>
                   <span className="mobile-menu-arrow font-mono" aria-hidden="true">
                     →

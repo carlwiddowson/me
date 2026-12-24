@@ -6,6 +6,8 @@ import { ArticleDetailPage } from "./pages/ArticleDetailPage";
 import { ArticlesPage } from "./pages/ArticlesPage";
 import { ContactPage } from "./pages/ContactPage";
 import { HomePage } from "./pages/HomePage";
+import { PlaygroundDetailPage } from "./pages/PlaygroundDetailPage";
+import { PlaygroundPage } from "./pages/PlaygroundPage";
 import { parseRoute, Route, routeToHref } from "./router";
 
 type Theme = "light" | "dark";
@@ -28,6 +30,10 @@ function titleForRoute(route: Route): string {
       return "Articles — Carl Widdowson";
     case "article":
       return "Studio Note — Carl Widdowson";
+    case "playground":
+      return "Playground — Carl Widdowson";
+    case "experiment":
+      return "Hydrogen Atom — Playground — Carl Widdowson";
     case "contact":
       return "Contact — Carl Widdowson";
     default: {
@@ -87,6 +93,10 @@ export function App() {
         return <ArticlesPage onNavigate={navigate} />;
       case "article":
         return <ArticleDetailPage slug={route.slug} onNavigate={navigate} />;
+      case "playground":
+        return <PlaygroundPage onNavigate={navigate} />;
+      case "experiment":
+        return <PlaygroundDetailPage slug={route.slug} onNavigate={navigate} />;
       case "contact":
         return <ContactPage />;
       default: {
