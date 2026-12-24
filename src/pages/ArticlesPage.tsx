@@ -46,12 +46,6 @@ export function ArticlesPage({ onNavigate }: ArticlesPageProps) {
           </li>
         ))}
       </ol>
-
-      <div className="colophon-note">
-        Studio notes are stored as typed entries in{" "}
-        <code>src/data/articles.ts</code> — add or edit essays there and push
-        to <code>main</code> to publish automatically.
-      </div>
     </div>
     </>
   );

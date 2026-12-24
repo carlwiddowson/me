@@ -581,20 +581,7 @@ button {
   color: var(--ink);
 }
 
-.colophon-note {
-  margin-top: 2.5rem;
-  padding: 1.1rem 1.25rem;
-  border: 1px solid var(--border);
-  background-color: var(--bg-subtle);
-  font-size: 0.84rem;
-  color: var(--ink-muted);
-}
 
-.colophon-note code {
-  font-family: "JetBrains Mono", ui-monospace, monospace;
-  font-size: 0.78rem;
-  color: var(--ink);
-}
 
 /* Contact Rows */
 .contact-list {
@@ -1218,9 +1205,6 @@ article.article-reader + .abstract-band {
     padding: 0.35rem 0;
   }
 
-  .colophon-note {
-    padding: 1rem;
-  }
 }
 
 @media (max-width: 380px) {
