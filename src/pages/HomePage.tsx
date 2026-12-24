@@ -36,7 +36,7 @@ export function HomePage({ theme, onNavigate }: HomePageProps) {
           <div>
             <p className="eyebrow">Engineer · Builder · Greater Atlanta</p>
             <h1 className="hero-headline">
-              Building settlement systems with the <em>restraint</em> of a studio.
+              Building things to find out how they <em>actually</em> work.
             </h1>
             <p className="hero-intro">{PROFILE.heroIntro}</p>
             <div className="hero-links">
