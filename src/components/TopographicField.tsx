@@ -23,14 +23,13 @@ interface Harmonic {
 
 function buildHarmonics(seed: number): readonly Harmonic[] {
   const rand = mulberry32(seed);
-  const count = 4;
   const list: Harmonic[] = [];
-  for (let i = 0; i < count; i += 1) {
+  for (let i = 0; i < 4; i += 1) {
     list.push({
-      freqX: 0.0045 + rand() * 0.009,
-      freqY: 0.005 + rand() * 0.009,
+      freqX: 0.0032 + rand() * 0.006,
+      freqY: 0.004 + rand() * 0.008,
       phase: rand() * Math.PI * 2,
-      amp: 12 + rand() * 20,
+      amp: 14 + rand() * 26,
     });
   }
   return list;
@@ -40,15 +39,46 @@ function formatSeed(seed: number): string {
   return "0x" + (seed & 0xffff).toString(16).toUpperCase().padStart(4, "0");
 }
 
+interface HeroPalette {
+  readonly bg: string;
+  readonly stroke: string;
+  readonly accent: string;
+  readonly node: string;
+  readonly grid: string;
+}
+
+const PALETTES: Record<"light" | "dark", HeroPalette> = {
+  // Sampled scheme: primary #7D9AFF, secondary #464A9F, slate #84889B, ice #EBF8FF
+  light: {
+    bg: "#f4fbff",
+    stroke: "rgba(70, 74, 159, 0.26)",
+    accent: "rgba(125, 154, 255, 0.95)",
+    node: "rgba(70, 74, 159, 0.85)",
+    grid: "rgba(132, 136, 155, 0.10)",
+  },
+  dark: {
+    bg: "#20222b",
+    stroke: "rgba(196, 203, 230, 0.24)",
+    accent: "rgba(125, 154, 255, 0.9)",
+    node: "rgba(125, 154, 255, 0.95)",
+    grid: "rgba(196, 203, 230, 0.06)",
+  },
+};
+
+/**
+ * Full-bleed generative topographic hero backdrop. Pointer movement is tracked
+ * on the surrounding hero section so the field responds across the whole hero,
+ * including over the copy.
+ */
 export function TopographicField({ theme }: TopographicFieldProps) {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const pointerRef = useRef<{ x: number; y: number; active: boolean }>({
-    x: 0.5,
+    x: 0.7,
     y: 0.5,
     active: false,
   });
   const [seed, setSeed] = useState<number>(0x4f2a);
-  const [coords, setCoords] = useState<string>("0.50, 0.50");
+  const [coords, setCoords] = useState<string>("0.70, 0.50");
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -57,6 +87,7 @@ export function TopographicField({ theme }: TopographicFieldProps) {
     if (!ctx) return;
 
     const harmonics = buildHarmonics(seed);
+    const palette = PALETTES[theme];
     const reducedMotion =
       typeof window !== "undefined" &&
       window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -64,15 +95,7 @@ export function TopographicField({ theme }: TopographicFieldProps) {
     let rafId = 0;
     let width = 0;
     let height = 0;
-
-    const strokePrimary =
-      theme === "dark" ? "rgba(242, 241, 236, 0.22)" : "rgba(17, 17, 16, 0.22)";
-    const strokeAccent =
-      theme === "dark" ? "rgba(217, 138, 99, 0.52)" : "rgba(158, 75, 43, 0.48)";
-    const nodeColor =
-      theme === "dark" ? "rgba(242, 241, 236, 0.55)" : "rgba(17, 17, 16, 0.52)";
-    const gridColor =
-      theme === "dark" ? "rgba(242, 241, 236, 0.05)" : "rgba(17, 17, 16, 0.055)";
+    let visible = true;
 
     const resize = () => {
       const rect = canvas.getBoundingClientRect();
@@ -85,16 +108,20 @@ export function TopographicField({ theme }: TopographicFieldProps) {
     };
 
     resize();
-    const observer = new ResizeObserver(resize);
+    const observer = new ResizeObserver(() => {
+      resize();
+      if (reducedMotion) drawFrame(0);
+    });
     observer.observe(canvas);
 
     const drawFrame = (timeMs: number) => {
+      rafId = 0;
       const t = reducedMotion ? 0 : timeMs * 0.00042;
-      ctx.clearRect(0, 0, width, height);
+      ctx.fillStyle = palette.bg;
+      ctx.fillRect(0, 0, width, height);
 
-      // Subtle architectural coordinate grid
-      const gridStep = 44;
-      ctx.strokeStyle = gridColor;
+      const gridStep = 56;
+      ctx.strokeStyle = palette.grid;
       ctx.lineWidth = 1;
       ctx.beginPath();
       for (let x = gridStep; x < width; x += gridStep) {
@@ -109,117 +136,125 @@ export function TopographicField({ theme }: TopographicFieldProps) {
 
       const px = pointerRef.current.x * width;
       const py = pointerRef.current.y * height;
-      const influence = pointerRef.current.active ? 1 : 0.35;
+      const influence = pointerRef.current.active ? 1 : 0.3;
 
-      const lineCount = 21;
-      const paddingY = height * 0.12;
+      const lineCount = Math.max(22, Math.min(40, Math.round(height / 20)));
+      const paddingY = height * 0.06;
       const usableH = height - paddingY * 2;
-      const stepX = Math.max(6, Math.floor(width / 72));
+      const stepX = Math.max(5, Math.floor(width / 140));
+      const ampScale = Math.min(1.6, Math.max(0.8, height / 520));
 
       for (let i = 0; i < lineCount; i += 1) {
         const ratio = i / (lineCount - 1);
         const baseY = paddingY + ratio * usableH;
-        const isAccent = i === 6 || i === 14;
+        const isAccent = i % 8 === 5;
 
         ctx.beginPath();
-        ctx.strokeStyle = isAccent ? strokeAccent : strokePrimary;
-        ctx.lineWidth = isAccent ? 1.2 : 0.85;
+        ctx.strokeStyle = isAccent ? palette.accent : palette.stroke;
+        ctx.lineWidth = isAccent ? 1.3 : 0.9;
 
         for (let x = -stepX; x <= width + stepX; x += stepX) {
           let dy = 0;
           for (const h of harmonics) {
             dy +=
               Math.sin(x * h.freqX + baseY * h.freqY + h.phase + t) *
-              (h.amp * 0.42);
+              h.amp *
+              0.42 *
+              ampScale;
           }
 
-          // Gentle gravitational ripple around pointer
           const dxp = x - px;
           const dyp = baseY - py;
           const distSq = dxp * dxp + dyp * dyp;
-          const radiusSq = 15500;
+          const radiusSq = 26000;
           if (distSq < radiusSq * 3) {
             const falloff = Math.exp(-distSq / radiusSq);
-            dy += Math.sin(Math.sqrt(distSq) * 0.045 - t * 3.2) * 14 * falloff * influence;
+            dy += Math.sin(Math.sqrt(distSq) * 0.04 - t * 3.2) * 18 * falloff * influence;
           }
 
           const y = baseY + dy;
-          if (x === -stepX) {
-            ctx.moveTo(x, y);
-          } else {
-            ctx.lineTo(x, y);
-          }
+          if (x === -stepX) ctx.moveTo(x, y);
+          else ctx.lineTo(x, y);
         }
         ctx.stroke();
       }
 
-      // Three quiet registration nodes on the accent contour
-      ctx.fillStyle = nodeColor;
-      const markers = [0.22, 0.54, 0.81];
+      // Quiet registration nodes along one accent contour
+      ctx.fillStyle = palette.node;
+      const accentIndex = 5;
+      const markers = [0.58, 0.74, 0.9];
       for (const m of markers) {
         const mx = m * width;
-        const baseY = paddingY + (6 / (lineCount - 1)) * usableH;
+        const baseY = paddingY + (accentIndex / (lineCount - 1)) * usableH;
         let dy = 0;
         for (const h of harmonics) {
-          dy += Math.sin(mx * h.freqX + baseY * h.freqY + h.phase + t) * (h.amp * 0.42);
+          dy += Math.sin(mx * h.freqX + baseY * h.freqY + h.phase + t) * h.amp * 0.42 * ampScale;
         }
         ctx.beginPath();
-        ctx.arc(mx, baseY + dy, 2.2, 0, Math.PI * 2);
+        ctx.arc(mx, baseY + dy, 2.4, 0, Math.PI * 2);
         ctx.fill();
       }
 
-      if (!reducedMotion) {
+      if (!reducedMotion && visible) {
         rafId = window.requestAnimationFrame(drawFrame);
       }
     };
 
-    if (reducedMotion) {
-      drawFrame(0);
-    } else {
-      rafId = window.requestAnimationFrame(drawFrame);
-    }
+    const start = () => {
+      if (reducedMotion) drawFrame(0);
+      else if (!rafId && visible) rafId = window.requestAnimationFrame(drawFrame);
+    };
+    start();
+
+    const io = new IntersectionObserver((entries) => {
+      const entry = entries[0];
+      visible = entry ? entry.isIntersecting : true;
+      if (visible) start();
+      else if (rafId) {
+        window.cancelAnimationFrame(rafId);
+        rafId = 0;
+      }
+    });
+    io.observe(canvas);
+
+    // Track the pointer across the whole hero section.
+    const host: HTMLElement = canvas.closest<HTMLElement>(".hero-stage") ?? canvas;
+    const onMove = (e: PointerEvent) => {
+      const rect = canvas.getBoundingClientRect();
+      const nx = Math.min(1, Math.max(0, (e.clientX - rect.left) / Math.max(1, rect.width)));
+      const ny = Math.min(1, Math.max(0, (e.clientY - rect.top) / Math.max(1, rect.height)));
+      pointerRef.current = { x: nx, y: ny, active: true };
+      setCoords(`${nx.toFixed(2)}, ${ny.toFixed(2)}`);
+    };
+    const onLeave = () => {
+      pointerRef.current = { ...pointerRef.current, active: false };
+    };
+    host.addEventListener("pointermove", onMove);
+    host.addEventListener("pointerleave", onLeave);
 
     return () => {
       observer.disconnect();
+      io.disconnect();
+      host.removeEventListener("pointermove", onMove);
+      host.removeEventListener("pointerleave", onLeave);
       if (rafId) window.cancelAnimationFrame(rafId);
     };
   }, [seed, theme]);
-
-  const handlePointerMove = (e: React.PointerEvent<HTMLCanvasElement>) => {
-    const rect = e.currentTarget.getBoundingClientRect();
-    const nx = Math.min(1, Math.max(0, (e.clientX - rect.left) / rect.width));
-    const ny = Math.min(1, Math.max(0, (e.clientY - rect.top) / rect.height));
-    pointerRef.current = { x: nx, y: ny, active: true };
-    setCoords(`${nx.toFixed(2)}, ${ny.toFixed(2)}`);
-  };
-
-  const handlePointerLeave = () => {
-    pointerRef.current = { ...pointerRef.current, active: false };
-  };
 
   const regenerate = () => {
     setSeed((prev) => ((prev * 1664525 + 1013904223) & 0xffff) || 0x1a7f);
   };
 
   return (
-    <figure className="artwork-frame" aria-label="Interactive generative topographic study">
-      <div className="artwork-canvas-wrap">
-        <canvas
-          ref={canvasRef}
-          className="artwork-canvas"
-          onPointerMove={handlePointerMove}
-          onPointerLeave={handlePointerLeave}
-        />
-      </div>
-      <figcaption className="artwork-bar">
-        <div className="artwork-meta">
-          <span>FIELD {formatSeed(seed)}</span>
-          <span>XY {coords}</span>
-        </div>
+    <>
+      <canvas ref={canvasRef} className="hero-canvas" aria-hidden="true" />
+      <div className="hero-controls font-mono">
+        <span>FIELD {formatSeed(seed)}</span>
+        <span className="hero-controls-xy">XY {coords}</span>
         <button type="button" className="artwork-btn" onClick={regenerate}>
           Regenerate
         </button>
-      </figcaption>
-    </figure>
+      </div>
+    </>
   );
 }

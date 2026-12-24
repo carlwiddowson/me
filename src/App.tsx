@@ -104,7 +104,7 @@ export function App() {
         onNavigate={navigate}
         onToggleTheme={toggleTheme}
       />
-      <main className="site-main">{renderPage()}</main>
+      <main className={route.kind === "home" ? "site-main site-main-home" : "site-main"}>{renderPage()}</main>
       <Footer />
     </div>
   );

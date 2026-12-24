@@ -16,7 +16,7 @@ export const PROJECTS: readonly Project[] = [
     index: "01",
     slug: "wayspan",
     title: "Wayspan",
-    role: "Founder & Architect",
+    role: "Builder & Engineer",
     year: "2026",
     summary:
       "Wholesale physical commodity trading settled on the XRP Ledger.",
@@ -29,7 +29,7 @@ export const PROJECTS: readonly Project[] = [
     index: "02",
     slug: "receive-clear",
     title: "Receive Clear",
-    role: "Founder & Architect",
+    role: "Builder & Engineer",
     year: "2026",
     summary:
       "Institutional receivables tokenization and 3–5 second settlement in RLUSD.",

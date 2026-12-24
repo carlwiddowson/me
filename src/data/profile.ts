@@ -12,7 +12,7 @@ export const PROFILE = {
   tagline: "Coder & Artist — Settlement systems, expressive interfaces, and quiet software.",
   heroHeadline: "Building settlement systems with the restraint of a studio.",
   heroIntro:
-    "I’m Carl Widdowson, a founder and engineer based in the greater Atlanta area. I design and build programmable financial infrastructure on the XRP Ledger alongside open-source developer tools and real-time visual software.",
+    "I’m Carl Widdowson, an engineer and builder based in the greater Atlanta area. I design and build programmable financial infrastructure on the XRP Ledger alongside open-source developer tools and real-time visual software.",
   links: [
     {
       label: "GitHub",
@@ -24,7 +24,7 @@ export const PROFILE = {
       label: "LinkedIn",
       handle: "linkedin.com/in/carlwiddowson",
       href: "https://www.linkedin.com/in/carlwiddowson",
-      note: "Background, leadership, and direct professional messages.",
+      note: "Background, experience, and direct professional messages.",
     },
     {
       label: "X",

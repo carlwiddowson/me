@@ -1,32 +1,34 @@
+/* Palette sampled from Carl's colour scheme image:
+   Primary #7D9AFF · Secondary #464A9F · #393939 · #84889B · #C4CBE6 · #EBF8FF · #FFFFFF */
 :root,
 [data-theme="light"] {
-  --bg: #f6f5f0;
-  --bg-subtle: #efede6;
-  --ink: #111110;
-  --ink-muted: #65645e;
-  --ink-faint: #94928a;
-  --border: #dcd9cf;
-  --border-strong: #bfbbae;
-  --accent: #9e4b2b;
-  --canvas-bg: #f1efe8;
-  --canvas-stroke: rgba(17, 17, 16, 0.24);
-  --canvas-stroke-accent: rgba(158, 75, 43, 0.42);
-  --canvas-node: rgba(17, 17, 16, 0.55);
+  --bg: #ffffff;
+  --bg-subtle: #ebf8ff;
+  --ink: #393939;
+  --ink-muted: #6f7489;
+  --ink-faint: #84889b;
+  --border: #d9dff0;
+  --border-strong: #c4cbe6;
+  --accent: #464a9f;
+  --accent-bright: #7d9aff;
+  --canvas-bg: #f4fbff;
+  --hero-scrim: rgba(255, 255, 255, 0.86);
+  --hero-scrim-soft: rgba(255, 255, 255, 0);
 }
 
 [data-theme="dark"] {
-  --bg: #0b0c0e;
-  --bg-subtle: #121417;
-  --ink: #f2f1ec;
-  --ink-muted: #93928b;
-  --ink-faint: #5e5d58;
-  --border: #222429;
-  --border-strong: #373a42;
-  --accent: #d98a63;
-  --canvas-bg: #0f1114;
-  --canvas-stroke: rgba(242, 241, 236, 0.2);
-  --canvas-stroke-accent: rgba(217, 138, 99, 0.42);
-  --canvas-node: rgba(242, 241, 236, 0.55);
+  --bg: #1c1d24;
+  --bg-subtle: #23252f;
+  --ink: #f4f8ff;
+  --ink-muted: #a9afc6;
+  --ink-faint: #84889b;
+  --border: #2f3240;
+  --border-strong: #464a9f;
+  --accent: #7d9aff;
+  --accent-bright: #7d9aff;
+  --canvas-bg: #20222b;
+  --hero-scrim: rgba(28, 29, 36, 0.86);
+  --hero-scrim-soft: rgba(28, 29, 36, 0);
 }
 
 *,
@@ -783,5 +785,130 @@ article.article-reader + .abstract-band {
 @media (max-width: 640px) {
   .abstract-band {
     height: 96px;
+  }
+}
+
+/* ---------- Full-bleed generative hero ---------- */
+.site-main-home {
+  padding-top: 0;
+}
+
+.hero-stage {
+  position: relative;
+  width: 100%;
+  min-height: clamp(560px, 78vh, 760px);
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  border-bottom: 1px solid var(--border);
+  background-color: var(--canvas-bg);
+  isolation: isolate;
+}
+
+.hero-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  z-index: 0;
+}
+
+.hero-scrim {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: linear-gradient(
+    90deg,
+    var(--hero-scrim) 0%,
+    var(--hero-scrim) 30%,
+    var(--hero-scrim-soft) 68%
+  );
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  padding-top: clamp(3.5rem, 8vh, 6rem);
+  padding-bottom: clamp(5rem, 10vh, 7rem);
+  pointer-events: none;
+}
+
+.hero-content a,
+.hero-content button {
+  pointer-events: auto;
+}
+
+.hero-content > div {
+  max-width: 600px;
+}
+
+.hero-stage .hero-headline {
+  font-size: clamp(2.4rem, 4.4vw, 3.75rem);
+  line-height: 1.04;
+  letter-spacing: -0.03em;
+  margin: 0.9rem 0 1.4rem;
+  max-width: 15ch;
+}
+
+.hero-stage .hero-intro {
+  color: var(--ink);
+  opacity: 0.78;
+  max-width: 46ch;
+}
+
+.hero-controls {
+  position: absolute;
+  z-index: 3;
+  right: max(clamp(1.25rem, 4vw, 3rem), calc((100% - 1120px) / 2 + clamp(1.25rem, 4vw, 3rem)));
+  bottom: 1.1rem;
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  padding: 0.4rem 0.5rem 0.4rem 0.8rem;
+  font-size: 0.66rem;
+  letter-spacing: 0.08em;
+  color: var(--ink-muted);
+  background-color: color-mix(in srgb, var(--bg) 82%, transparent);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+}
+
+.hero-controls .artwork-btn {
+  border-radius: 999px;
+  padding: 0.2rem 0.6rem;
+}
+
+@media (max-width: 900px) {
+  .hero-stage {
+    min-height: 0;
+    align-items: flex-start;
+  }
+
+  .hero-scrim {
+    background: linear-gradient(
+      180deg,
+      var(--hero-scrim) 0%,
+      var(--hero-scrim) 55%,
+      var(--hero-scrim-soft) 100%
+    );
+  }
+
+  .hero-content {
+    padding-top: 3rem;
+    padding-bottom: 16rem;
+  }
+
+  .hero-content > div {
+    max-width: none;
+  }
+}
+
+@media (max-width: 480px) {
+  .hero-controls-xy {
+    display: none;
   }
 }

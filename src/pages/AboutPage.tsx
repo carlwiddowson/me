@@ -52,7 +52,7 @@ export function AboutPage() {
           <div className="meta-block">
             <div className="eyebrow">Background</div>
             <p className="meta-value">
-              Design &amp; engineering leadership at The Creative Momentum,
+              Design &amp; engineering at The Creative Momentum now CloudMellow,
               building user-first web platforms and digital products.
             </p>
           </div>
@@ -72,11 +72,11 @@ export function AboutPage() {
             a design studio.
           </p>
           <p>
-            After years leading creative UI/UX and web engineering at{" "}
-            <strong>The Creative Momentum</strong>, I turned my focus toward
-            real-world financial settlement — building platforms that use the
-            XRP Ledger and RLUSD to remove days of friction from physical trade
-            and institutional receivables.
+            Alongside my design and engineering work at{" "}
+            <strong>The Creative Momentum now CloudMellow</strong>, I build
+            around real-world financial settlement — platforms that use the XRP
+            Ledger and RLUSD to remove days of friction from physical trade and
+            institutional receivables.
           </p>
           <p>
             At{" "}

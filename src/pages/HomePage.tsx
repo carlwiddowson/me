@@ -22,63 +22,60 @@ export function HomePage({ theme, onNavigate }: HomePageProps) {
 
   return (
     <>
-    <div className="container">
-      <section className="hero-grid" aria-label="Introduction">
-        <div>
-          <p className="eyebrow">Founder · Engineer · Greater Atlanta</p>
-          <h1 className="hero-headline">
-            Building settlement systems with the <em>restraint</em> of a studio.
-          </h1>
-          <p className="hero-intro">{PROFILE.heroIntro}</p>
-          <div className="hero-links">
-            <a
-              href="https://github.com/carlwiddowson"
-              target="_blank"
-              rel="noreferrer"
-              className="inline-link"
-            >
-              GitHub ↗
-            </a>
-            <a
-              href="https://www.linkedin.com/in/carlwiddowson"
-              target="_blank"
-              rel="noreferrer"
-              className="inline-link"
-            >
-              LinkedIn ↗
-            </a>
-            <a
-              href="https://wayspan.io"
-              target="_blank"
-              rel="noreferrer"
-              className="inline-link"
-            >
-              Wayspan ↗
-            </a>
-            <a
-              href="https://receiveclear.com"
-              target="_blank"
-              rel="noreferrer"
-              className="inline-link"
-            >
-              Receive Clear ↗
-            </a>
-            <a
-              href={routeToHref({ kind: "about" })}
-              onClick={(e) => handleInternalLink(e, { kind: "about" })}
-              className="inline-link"
-            >
-              About →
-            </a>
+    <section className="hero-stage" aria-label="Introduction">
+      <TopographicField theme={theme} />
+      <div className="hero-scrim" aria-hidden="true" />
+      <div className="container hero-content">
+          <div>
+            <p className="eyebrow">Engineer · Builder · Greater Atlanta</p>
+            <h1 className="hero-headline">
+              Building settlement systems with the <em>restraint</em> of a studio.
+            </h1>
+            <p className="hero-intro">{PROFILE.heroIntro}</p>
+            <div className="hero-links">
+              <a
+                href="https://github.com/carlwiddowson"
+                target="_blank"
+                rel="noreferrer"
+                className="inline-link"
+              >
+                GitHub ↗
+              </a>
+              <a
+                href="https://www.linkedin.com/in/carlwiddowson"
+                target="_blank"
+                rel="noreferrer"
+                className="inline-link"
+              >
+                LinkedIn ↗
+              </a>
+              <a
+                href="https://wayspan.io"
+                target="_blank"
+                rel="noreferrer"
+                className="inline-link"
+              >
+                Wayspan ↗
+              </a>
+              <a
+                href="https://receiveclear.com"
+                target="_blank"
+                rel="noreferrer"
+                className="inline-link"
+              >
+                Receive Clear ↗
+              </a>
+              <a
+                href={routeToHref({ kind: "about" })}
+                onClick={(e) => handleInternalLink(e, { kind: "about" })}
+                className="inline-link"
+              >
+                About →
+              </a>
+            </div>
           </div>
-        </div>
-
-        <TopographicField theme={theme} />
-      </section>
-
-    </div>
-
-    <AbstractBand />
+      </div>
+    </section>
 
     <div className="container">
       <section className="home-section" aria-labelledby="selected-work-heading">
