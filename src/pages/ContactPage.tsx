@@ -1,3 +1,4 @@
+import { AbstractBand } from "../components/AbstractBand";
 import { useState } from "react";
 import { PROFILE } from "../data/profile";
 
@@ -15,6 +16,7 @@ export function ContactPage() {
   };
 
   return (
+    <>
     <div className="container">
       <header className="page-header">
         <p className="eyebrow">Contact</p>
@@ -26,6 +28,11 @@ export function ContactPage() {
         </p>
       </header>
 
+    </div>
+
+    <AbstractBand />
+
+    <div className="container">
       <div className="two-col">
         <aside className="meta-stack">
           <div className="meta-block">
@@ -77,5 +84,6 @@ export function ContactPage() {
         </ul>
       </div>
     </div>
+    </>
   );
 }

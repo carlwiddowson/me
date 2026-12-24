@@ -1,3 +1,4 @@
+import { AbstractBand } from "../components/AbstractBand";
 import { TopographicField } from "../components/TopographicField";
 import { ARTICLES } from "../data/articles";
 import { PROFILE } from "../data/profile";
@@ -20,6 +21,7 @@ export function HomePage({ theme, onNavigate }: HomePageProps) {
   };
 
   return (
+    <>
     <div className="container">
       <section className="hero-grid" aria-label="Introduction">
         <div>
@@ -74,6 +76,11 @@ export function HomePage({ theme, onNavigate }: HomePageProps) {
         <TopographicField theme={theme} />
       </section>
 
+    </div>
+
+    <AbstractBand />
+
+    <div className="container">
       <section className="home-section" aria-labelledby="selected-work-heading">
         <div className="section-header">
           <h2 id="selected-work-heading" className="eyebrow">
@@ -128,6 +135,11 @@ export function HomePage({ theme, onNavigate }: HomePageProps) {
         </ol>
       </section>
 
+    </div>
+
+    <AbstractBand />
+
+    <div className="container">
       <section className="home-section" aria-labelledby="studio-notes-heading">
         <div className="section-header">
           <h2 id="studio-notes-heading" className="eyebrow">
@@ -164,5 +176,6 @@ export function HomePage({ theme, onNavigate }: HomePageProps) {
         </ol>
       </section>
     </div>
+    </>
   );
 }

@@ -1,3 +1,4 @@
+import { AbstractBand } from "../components/AbstractBand";
 import { ARTICLES, findArticleBySlug } from "../data/articles";
 import { Route } from "../router";
 
@@ -32,6 +33,7 @@ export function ArticleDetailPage({ slug, onNavigate }: ArticleDetailPageProps) 
     currentIdx >= 0 ? ARTICLES[(currentIdx + 1) % ARTICLES.length] : undefined;
 
   return (
+    <>
     <article className="container article-reader">
       <button
         type="button"
@@ -49,6 +51,11 @@ export function ArticleDetailPage({ slug, onNavigate }: ArticleDetailPageProps) 
         <p className="page-lead">{article.excerpt}</p>
       </header>
 
+    </article>
+
+    <AbstractBand />
+
+    <div className="container article-reader">
       <div className="prose">
         {article.sections.map((section, idx) => (
           <section key={section.heading ?? `section-${idx}`}>
@@ -87,6 +94,7 @@ export function ArticleDetailPage({ slug, onNavigate }: ArticleDetailPageProps) 
           </button>
         </div>
       ) : null}
-    </article>
+    </div>
+    </>
   );
 }

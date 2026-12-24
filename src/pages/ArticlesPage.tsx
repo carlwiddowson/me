@@ -1,3 +1,4 @@
+import { AbstractBand } from "../components/AbstractBand";
 import { ARTICLES } from "../data/articles";
 import { Route } from "../router";
 
@@ -7,6 +8,7 @@ interface ArticlesPageProps {
 
 export function ArticlesPage({ onNavigate }: ArticlesPageProps) {
   return (
+    <>
     <div className="container">
       <header className="page-header">
         <p className="eyebrow">Articles &amp; Studio Notes</p>
@@ -17,6 +19,11 @@ export function ArticlesPage({ onNavigate }: ArticlesPageProps) {
         </p>
       </header>
 
+    </div>
+
+    <AbstractBand />
+
+    <div className="container">
       <ol className="article-list">
         {ARTICLES.map((article) => (
           <li key={article.slug}>
@@ -46,5 +53,6 @@ export function ArticlesPage({ onNavigate }: ArticlesPageProps) {
         to <code>main</code> to publish automatically.
       </div>
     </div>
+    </>
   );
 }

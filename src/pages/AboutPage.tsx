@@ -1,3 +1,4 @@
+import { AbstractBand } from "../components/AbstractBand";
 import { PROFILE } from "../data/profile";
 
 const PRINCIPLES = [
@@ -20,6 +21,7 @@ const PRINCIPLES = [
 
 export function AboutPage() {
   return (
+    <>
     <div className="container">
       <header className="page-header">
         <p className="eyebrow">About</p>
@@ -136,6 +138,11 @@ export function AboutPage() {
         </div>
       </div>
 
+    </div>
+
+    <AbstractBand />
+
+    <div className="container">
       <section className="home-section" aria-labelledby="principles-heading">
         <div className="section-header">
           <h2 id="principles-heading" className="eyebrow">
@@ -154,5 +161,6 @@ export function AboutPage() {
         </div>
       </section>
     </div>
+    </>
   );
 }

@@ -733,3 +733,55 @@ button {
     grid-column: 1 / -1;
   }
 }
+
+/* Full-bleed generative abstract bands */
+.abstract-band {
+  position: relative;
+  width: 100%;
+  height: clamp(110px, 10vw, 140px);
+  margin: clamp(3rem, 7vw, 5.5rem) 0;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  background-color: var(--canvas-bg);
+  overflow: hidden;
+}
+
+.abstract-band-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.abstract-band-caption {
+  position: absolute;
+  right: max(clamp(1.25rem, 4vw, 3rem), calc((100% - 1120px) / 2 + clamp(1.25rem, 4vw, 3rem)));
+  bottom: 0.5rem;
+  display: flex;
+  gap: 0.9rem;
+  padding: 0.15rem 0.4rem;
+  font-size: 0.62rem;
+  letter-spacing: 0.08em;
+  color: var(--ink-muted);
+  background-color: color-mix(in srgb, var(--canvas-bg) 78%, transparent);
+  pointer-events: none;
+}
+
+/* Sections that follow a band already get their spacing from the band */
+.abstract-band + .container > .home-section:first-child {
+  margin-top: 0;
+}
+
+.article-reader .page-header {
+  margin-bottom: clamp(2.25rem, 5vw, 3.5rem);
+}
+
+.article-reader .abstract-band,
+article.article-reader + .abstract-band {
+  margin-top: 0;
+}
+
+@media (max-width: 640px) {
+  .abstract-band {
+    height: 96px;
+  }
+}
