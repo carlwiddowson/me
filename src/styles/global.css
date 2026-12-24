@@ -1233,3 +1233,14 @@ article.article-reader + .abstract-band {
     font-size: 2.05rem;
   }
 }
+
+/* Keep the header and mobile drawer aligned with the page gutters on small screens.
+   Earlier mobile rules reset .header-inner's shorthand padding to 0, which also
+   removed the horizontal padding inherited from .container. */
+@media (max-width: 768px) {
+  .header-inner,
+  .mobile-menu-inner {
+    padding-left: clamp(1.25rem, 5vw, 2rem);
+    padding-right: clamp(1.25rem, 5vw, 2rem);
+  }
+}
