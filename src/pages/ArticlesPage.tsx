@@ -1,4 +1,6 @@
+import { useMemo, useState } from "react";
 import { AbstractBand } from "../components/AbstractBand";
+import { FilterBar, matchesQuery } from "../components/FilterBar";
 import { ARTICLES } from "../data/articles";
 import { Route } from "../router";
 
@@ -7,6 +9,26 @@ interface ArticlesPageProps {
 }
 
 export function ArticlesPage({ onNavigate }: ArticlesPageProps) {
+  const [query, setQuery] = useState("");
+  const [category, setCategory] = useState<string | null>(null);
+
+  const categories = useMemo(() => {
+    const seen: string[] = [];
+    for (const a of ARTICLES) if (!seen.includes(a.category)) seen.push(a.category);
+    return seen;
+  }, []);
+
+  const results = ARTICLES.filter(
+    (a) =>
+      (category === null || a.category === category) &&
+      matchesQuery(query, [a.title, a.excerpt, a.category]),
+  );
+
+  const reset = () => {
+    setQuery("");
+    setCategory(null);
+  };
+
   return (
     <>
     <div className="container">
@@ -24,28 +46,54 @@ export function ArticlesPage({ onNavigate }: ArticlesPageProps) {
     <AbstractBand />
 
     <div className="container">
-      <ol className="article-list">
-        {ARTICLES.map((article) => (
-          <li key={article.slug}>
-            <button
-              type="button"
-              className="article-row-btn"
-              onClick={() => onNavigate({ kind: "article", slug: article.slug })}
-            >
-              <span className="work-index">{article.index}</span>
-              <div>
-                <h2 className="article-row-title">{article.title}</h2>
-                <p className="article-row-excerpt">{article.excerpt}</p>
-              </div>
-              <span className="article-row-meta">
-                {article.category}
-                <br />
-                {article.date} · {article.readTime}
-              </span>
-            </button>
-          </li>
-        ))}
-      </ol>
+      <FilterBar
+        id="articles"
+        query={query}
+        onQuery={setQuery}
+        placeholder="Search articles…"
+        searchLabel="Search articles"
+        options={categories}
+        selected={category}
+        onSelect={setCategory}
+        filterLabel="Filter articles by category"
+        resultCount={results.length}
+        totalCount={ARTICLES.length}
+        noun="article"
+        onClear={reset}
+      />
+
+      {results.length === 0 ? (
+        <div className="filter-empty" role="status">
+          <p className="eyebrow">No matches</p>
+          <p>No articles match that search. Try another word or clear the filters.</p>
+          <button type="button" className="inline-link filter-empty-reset" onClick={reset}>
+            Clear filters
+          </button>
+        </div>
+      ) : (
+        <ol className="article-list">
+          {results.map((article) => (
+            <li key={article.slug}>
+              <button
+                type="button"
+                className="article-row-btn"
+                onClick={() => onNavigate({ kind: "article", slug: article.slug })}
+              >
+                <span className="work-index">{article.index}</span>
+                <div>
+                  <h2 className="article-row-title">{article.title}</h2>
+                  <p className="article-row-excerpt">{article.excerpt}</p>
+                </div>
+                <span className="article-row-meta">
+                  {article.category}
+                  <br />
+                  {article.date} · {article.readTime}
+                </span>
+              </button>
+            </li>
+          ))}
+        </ol>
+      )}
     </div>
     </>
   );

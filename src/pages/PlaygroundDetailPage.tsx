@@ -50,6 +50,22 @@ export function PlaygroundDetailPage({ slug, onNavigate }: PlaygroundDetailPageP
         <hr className="playground-detail-divider" />
       </div>
 
+      {entry.quote ? (
+        <div className="container">
+          <figure className="daily-quote playground-quote">
+            <figcaption className="eyebrow daily-quote-kicker">
+              <span>Quote · {entry.quote.author}</span>
+            </figcaption>
+            <blockquote className="daily-quote-text">
+              <p>“{entry.quote.text}”</p>
+            </blockquote>
+            <p className="daily-quote-source font-mono">
+              <cite>{entry.quote.source}</cite>
+            </p>
+          </figure>
+        </div>
+      ) : null}
+
       {entry.writeup ? (
         <article className="container article-reader playground-writeup">
           <div className="prose">
@@ -153,6 +169,43 @@ export function PlaygroundDetailPage({ slug, onNavigate }: PlaygroundDetailPageP
             </a>
           </div>
         </article>
+      ) : null}
+
+      {entry.links ? (
+        <div className="container">
+          <section className="home-section playground-links" aria-labelledby="related-work-heading">
+            <div className="section-header">
+              <h2 id="related-work-heading" className="eyebrow">
+                Feynman’s Work
+              </h2>
+              <span className="eyebrow">{String(entry.links.length).padStart(2, "0")} Links</span>
+            </div>
+            <ol className="book-list">
+              {entry.links.map((link, i) => (
+                <li key={link.href} className="book-row">
+                  <span className="work-index">{String(i + 1).padStart(2, "0")}</span>
+                  <div>
+                    <h3 className="book-title">
+                      <a href={link.href} target="_blank" rel="noreferrer">
+                        {link.label}
+                      </a>
+                    </h3>
+                  </div>
+                  <p className="book-note">{link.note}</p>
+                  <a
+                    href={link.href}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-link book-link"
+                    aria-label={link.label + " (opens in a new tab)"}
+                  >
+                    Visit ↗
+                  </a>
+                </li>
+              ))}
+            </ol>
+          </section>
+        </div>
       ) : null}
     </>
   );

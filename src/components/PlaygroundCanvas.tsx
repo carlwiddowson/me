@@ -1,4 +1,5 @@
 import { BetaDecayCanvas } from "./BetaDecayCanvas";
+import { FeynmanDiagramCanvas } from "./FeynmanDiagramCanvas";
 import { HydrogenAtomCanvas } from "./HydrogenAtomCanvas";
 
 interface PlaygroundCanvasProps {
@@ -14,6 +15,8 @@ export function PlaygroundCanvas({ slug, preview = false }: PlaygroundCanvasProp
       return <HydrogenAtomCanvas preview={preview} />;
     case "beta-decay":
       return <BetaDecayCanvas preview={preview} />;
+    case "feynman-diagrams":
+      return <FeynmanDiagramCanvas preview={preview} />;
     default:
       return null;
   }
