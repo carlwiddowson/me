@@ -32,6 +32,8 @@ export function FilterBar({
 }: FilterBarProps) {
   const dirty = query.trim().length > 0 || selected !== null;
   const plural = totalCount === 1 ? noun : noun + "s";
+  const full =
+    String(resultCount).padStart(2, "0") + " of " + String(totalCount).padStart(2, "0") + " " + plural;
   return (
     <div className="filter-bar" role="search" aria-label={searchLabel}>
       <div className="filter-search">
@@ -75,16 +77,25 @@ export function FilterBar({
       </div>
 
       <div className="filter-status">
-        <span className="font-mono filter-count" aria-live="polite">
-          {dirty
-            ? String(resultCount).padStart(2, "0") + " of " + String(totalCount).padStart(2, "0") + " " + plural
-            : String(totalCount).padStart(2, "0") + " " + plural}
+        <span className="font-mono filter-count">
+          <span className="filter-count-sizer" aria-hidden="true">{full}</span>
+          <span className="filter-count-text" aria-live="polite" aria-atomic="true">
+            {dirty ? full : String(totalCount).padStart(2, "0") + " " + plural}
+          </span>
         </span>
-        {dirty ? (
-          <button type="button" className="filter-clear font-mono" onClick={onClear}>
-            Clear ×
-          </button>
-        ) : null}
+        <button
+          type="button"
+          className="filter-clear font-mono"
+          disabled={!dirty}
+          aria-label="Clear search and filters"
+          title={dirty ? "Clear search and filters" : undefined}
+          onClick={() => {
+            onClear();
+            document.getElementById(id + "-search")?.focus({ preventScroll: true });
+          }}
+        >
+          Clear ×
+        </button>
       </div>
     </div>
   );

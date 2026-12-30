@@ -39,6 +39,7 @@
 
 html {
   font-size: 16px;
+  scrollbar-gutter: stable;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   scroll-behavior: smooth;
@@ -1747,14 +1748,20 @@ article.article-reader + .abstract-band {
 
 .filter-bar {
   display: grid;
-  grid-template-columns: minmax(220px, 340px) minmax(0, 1fr) auto;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas:
+    "search status"
+    "chips chips";
   gap: 0.9rem 1.5rem;
   align-items: center;
+  overflow-anchor: none;
   padding: clamp(1.1rem, 2.4vw, 1.6rem) 0;
   border-bottom: 1px solid var(--border);
 }
 
 .filter-search {
+  grid-area: search;
+  max-width: 340px;
   position: relative;
   display: flex;
   align-items: center;
@@ -1796,6 +1803,7 @@ article.article-reader + .abstract-band {
 }
 
 .filter-chips {
+  grid-area: chips;
   display: flex;
   flex-wrap: wrap;
   gap: 0.45rem;
@@ -1830,6 +1838,7 @@ article.article-reader + .abstract-band {
 }
 
 .filter-status {
+  grid-area: status;
   display: flex;
   align-items: center;
   gap: 0.8rem;
@@ -1837,11 +1846,30 @@ article.article-reader + .abstract-band {
 }
 
 .filter-count {
+  display: inline-grid;
+  font-variant-numeric: tabular-nums;
   font-size: 0.68rem;
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--ink-faint);
   white-space: nowrap;
+}
+
+.filter-count-sizer,
+.filter-count-text {
+  grid-area: 1 / 1;
+  text-align: right;
+}
+
+.filter-count-sizer {
+  visibility: hidden;
+  user-select: none;
+}
+
+.filter-clear:disabled {
+  color: var(--ink-faint);
+  opacity: 0.55;
+  cursor: default;
 }
 
 .filter-clear {
@@ -1850,6 +1878,10 @@ article.article-reader + .abstract-band {
   text-transform: uppercase;
   color: var(--accent);
   white-space: nowrap;
+}
+
+.filter-results {
+  overflow-anchor: none;
 }
 
 .filter-empty {
@@ -1906,10 +1938,27 @@ article.article-reader + .abstract-band {
 @media (max-width: 900px) {
   .filter-bar {
     grid-template-columns: 1fr;
+    grid-template-areas:
+      "search"
+      "chips"
+      "status";
+  }
+
+  .filter-search {
+    max-width: none;
   }
 
   .filter-status {
     justify-content: space-between;
+  }
+
+  .filter-count-sizer,
+  .filter-count-text {
+    text-align: left;
+  }
+
+  .filter-empty {
+    padding: 1.75rem 0;
   }
 }
 
